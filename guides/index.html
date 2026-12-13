@@ -57,43 +57,28 @@
             text-align: center;
         }
 
-        .avatar-wrap {
+        /* ── Hero video (Wistia) ── */
+        .hero-video {
             position: relative;
-            width: 132px;
-            height: 132px;
-            margin: 0 auto 32px;
+            max-width: 712px;
+            aspect-ratio: 16 / 9;
+            margin: 0 auto 36px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #0a120d;
+            border: 1px solid rgba(76, 217, 123, 0.35);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 64px rgba(76, 217, 123, 0.16);
         }
 
-        .avatar-wrap::before {
-            content: '';
-            position: absolute;
-            inset: -5px;
-            border-radius: 50%;
-            background: conic-gradient(from 0deg, #4cd97b, rgba(76, 217, 123, 0.05) 35%, #12412d 60%, #4cd97b);
-            animation: spin 8s linear infinite;
-        }
-
-        .avatar-wrap::after {
-            content: '';
-            position: absolute;
-            inset: -24px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(76, 217, 123, 0.22), transparent 65%);
-            z-index: -1;
-        }
-
-        .avatar-wrap img {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 4px solid #030806;
+        .hero-video wistia-player {
             display: block;
+            width: 100%;
         }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+        .hero-video wistia-player:not(:defined) {
+            background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/n58931swbn/swatch');
+            filter: blur(5px);
+            padding-top: 56.25%;
         }
 
         .badge {
@@ -658,7 +643,6 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .avatar-wrap::before,
             .badge-dot {
                 animation: none;
             }
@@ -675,6 +659,8 @@
             }
         }
     </style>
+    <script src="https://fast.wistia.com/player.js" async></script>
+    <script src="https://fast.wistia.com/embed/n58931swbn.js" async type="module"></script>
 </head>
 <body>
 
@@ -688,8 +674,8 @@
     <!-- ── Hero ── -->
     <section class="hero">
 
-        <div class="avatar-wrap">
-            <img src="/guides/dan-james.jpg" alt="Dan James">
+        <div class="hero-video">
+            <wistia-player media-id="n58931swbn" aspect="1.7777777777777777" player-color="166534" aria-label="Outreach guides video"></wistia-player>
         </div>
 
         <div class="badge">
