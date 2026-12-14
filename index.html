@@ -325,6 +325,56 @@
             transform: translateX(4px);
         }
 
+        /* ── Contact ── */
+        .contact-box {
+            margin-top: 52px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px 32px;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .contact-title {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .contact-text {
+            font-size: 15px;
+            line-height: 1.65;
+            color: rgba(220, 240, 228, 0.58);
+            margin-bottom: 24px;
+        }
+
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 26px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            background: #12412d;
+            border-radius: 8px;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .contact-email:hover {
+            background: #175a3d;
+            transform: translateY(-2px);
+        }
+
+        .contact-email svg {
+            width: 18px;
+            height: 18px;
+        }
+
         /* ── Footer ── */
         .footer {
             border-top: 1px solid rgba(255, 255, 255, 0.07);
@@ -346,6 +396,10 @@
 
             .link-card {
                 padding: 18px 20px;
+            }
+
+            .contact-box {
+                padding: 32px 22px;
             }
         }
     </style>
@@ -470,6 +524,17 @@
                 </svg>
             </a>
 
+        </div>
+
+        <!-- ── Contact ── -->
+        <div class="contact-box">
+            <h2 class="contact-title">Any Questions?</h2>
+            <p class="contact-text">Drop me an email, if you have any questions too.</p>
+
+            <a class="contact-email" href="mailto:dan@lincko.co">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+                dan@lincko.co
+            </a>
         </div>
 
     </main>
